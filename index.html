@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>TripSplit — Plan together. Travel together. Split fairly.</title>
+
+  <!-- Modern sans-serif typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- STAGE 2 STYLESHEET -->
+  <link rel="stylesheet" href="css/stage2.css" />
+  <link rel="stylesheet" href="css/stage3.css" />
+  <link rel="stylesheet" href="css/myTrips.css" />
+  <link rel="stylesheet" href="css/routePlanner.css" />
+  <link rel="stylesheet" href="css/expenses.css" />
+
+  <!-- Stage 1 & Stage 2 Modular Scripts -->
+  <script src="js/destinations.js" defer></script>
+  <script src="js/intro.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/budgetPlanner.js" defer></script>
+  <script src="js/createTrip.js" defer></script>
+  <script src="js/tripOverview.js" defer></script>
+  <script src="js/explore.js" defer></script>
+  <script src="js/myTrips.js" defer></script>
+  <script src="js/routePlanner.js" defer></script>
+  <script src="js/expenses.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- ===================================================================
+       STAGE 1 — SCREEN 1: FULL-SCREEN INTRO (~2 SECONDS)
+       =================================================================== -->
+  <div
+    id="intro-screen"
+    class="intro-screen"
+    role="status"
+    aria-label="TripSplit is loading"
+  >
+    <div class="intro-logo-wrap">
+      <svg
+        class="intro-logo-svg"
+        viewBox="0 0 420 210"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="TripSplit"
+      >
+        <defs>
+          <path id="introPlanePath" d="M 86 72 Q 210 18 334 72" />
+          <path id="introTrackPath" d="M 86 138 Q 210 172 334 138" />
+        </defs>
+
+        <path
+          class="intro-contrail"
+          d="M 86 72 Q 210 18 334 72"
+          stroke="#4EA8E0"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-dasharray="5 7"
+        />
+
+        <g class="intro-airplane">
+          <path
+            d="M -11 -2 L 6 -2 L 13 0 L 6 2 L -11 2 L -14 6 L -10 6 L -6 2 L -2 2 L -7 10 L -2 10 L 4 2 L 6 2 L 6 -2 L 4 -2 L -2 -10 L -7 -10 L -2 -2 L -6 -2 L -10 -6 L -14 -6 Z"
+            fill="#F47A38"
+            stroke="#162A4C"
+            stroke-width="1.3"
+            stroke-linejoin="round"
+          />
+          <animateMotion
+            dur="1.85s"
+            repeatCount="1"
+            fill="freeze"
+            rotate="auto"
+            keyPoints="0;1"
+            keyTimes="0;1"
+            calcMode="spline"
+            keySplines="0.33 0.05 0.45 1"
+          >
+            <mpath href="#introPlanePath" />
+          </animateMotion>
+        </g>
+
+        <g class="intro-water-left">
+          <path
+            d="M 22 115 Q 40 110 58 115 T 90 114"
+            stroke="#4EA8E0"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <g class="intro-boat-left">
+            <path d="M 40 110 L 66 110 L 62 116 L 44 116 Z" fill="#162A4C" />
+            <line x1="53" y1="110" x2="53" y2="93" stroke="#162A4C" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M 54 94 L 65 107 L 54 107 Z" fill="#F47A38" />
+            <path d="M 52 97 L 43 107 L 52 107 Z" fill="#FAF7F2" stroke="#162A4C" stroke-width="1" />
+          </g>
+        </g>
+
+        <g class="intro-water-right">
+          <path
+            d="M 330 114 Q 348 110 366 115 T 398 115"
+            stroke="#4EA8E0"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <g class="intro-boat-right">
+            <path d="M 352 110 L 380 110 L 376 116 L 356 116 Z" fill="#2E9E6B" />
+            <rect x="358" y="103" width="15" height="7" rx="2.5" fill="#FAF7F2" stroke="#162A4C" stroke-width="1.4" />
+            <rect x="361" y="105" width="3.5" height="3" rx="0.8" fill="#4EA8E0" />
+            <rect x="367" y="105" width="3.5" height="3" rx="0.8" fill="#4EA8E0" />
+          </g>
+        </g>
+
+        <text
+          class="intro-wordmark"
+          x="210"
+          y="114"
+          text-anchor="middle"
+          font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="48"
+          font-weight="800"
+          letter-spacing="-1.5"
+        >
+          <tspan fill="#162A4C">Trip</tspan><tspan fill="#F47A38">Split</tspan>
+        </text>
+
+        <path
+          d="M 86 138 Q 210 172 334 138"
+          stroke="#162A4C"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.22"
+        />
+        <path
+          d="M 86 138 Q 210 172 334 138"
+          stroke="#162A4C"
+          stroke-width="6.5"
+          stroke-dasharray="2 10"
+          opacity="0.32"
+        />
+
+        <g class="intro-train">
+          <rect x="-32" y="-11" width="13" height="9" rx="2.8" fill="#2E9E6B" />
+          <rect x="-29.5" y="-8.8" width="3.5" height="3" rx="0.8" fill="#FAF7F2" />
+          <rect x="-24" y="-8.8" width="3.5" height="3" rx="0.8" fill="#FAF7F2" />
+          <line x1="-19" y1="-5" x2="-16" y2="-5" stroke="#162A4C" stroke-width="1.8" />
+
+          <rect x="-16" y="-11" width="13" height="9" rx="2.8" fill="#4EA8E0" />
+          <rect x="-13.5" y="-8.8" width="3.5" height="3" rx="0.8" fill="#FAF7F2" />
+          <rect x="-8" y="-8.8" width="3.5" height="3" rx="0.8" fill="#FAF7F2" />
+          <line x1="-3" y1="-5" x2="0" y2="-5" stroke="#162A4C" stroke-width="1.8" />
+
+          <rect x="0" y="-12" width="15" height="10" rx="3" fill="#162A4C" />
+          <path d="M 10 -12 L 15 -12 Q 18 -12 18 -7 L 18 -2 L 10 -2 Z" fill="#F47A38" />
+          <rect x="3" y="-9.5" width="4.5" height="3.5" rx="0.8" fill="#FAF7F2" />
+
+          <circle cx="-26" cy="-1.5" r="1.8" fill="#162A4C" />
+          <circle cx="-10" cy="-1.5" r="1.8" fill="#162A4C" />
+          <circle cx="5" cy="-1.5" r="1.8" fill="#162A4C" />
+          <circle cx="13" cy="-1.5" r="1.8" fill="#162A4C" />
+
+          <animateMotion
+            dur="1.9s"
+            repeatCount="1"
+            fill="freeze"
+            rotate="auto"
+            keyPoints="0;1"
+            keyTimes="0;1"
+            calcMode="spline"
+            keySplines="0.42 0 0.58 1"
+          >
+            <mpath href="#introTrackPath" />
+          </animateMotion>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       STAGE 1 — SCREEN 2: INDEPENDENT HOMEPAGE SCREEN (UNCHANGED)
+       =================================================================== -->
+  <div id="homepage-screen" class="homepage-screen" hidden>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="header-logo" aria-label="TripSplit Home">
+          <span class="header-logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="11" fill="#162A4C" />
+              <path
+                d="M8 21 Q18 15 28 21"
+                stroke="#4EA8E0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="2.5 3"
+              />
+              <path d="M11 16 L24 11 L19 21 L17 17 L11 16 Z" fill="#F47A38" />
+              <path
+                d="M9 26 Q13.5 24 18 26 T27 26"
+                stroke="#2E9E6B"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="header-logo-text">
+            <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+          </span>
+        </a>
+
+        <button
+          id="menu-button"
+          type="button"
+          class="header-menu-btn"
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section class="welcome-section" aria-labelledby="welcome-heading">
+        <h1 id="welcome-heading" class="welcome-heading">
+          Where shall we go next?
+        </h1>
+        <p class="welcome-subtitle">
+          Plan together. Travel together. Split fairly.
+        </p>
+      </section>
+
+      <section class="carousel-section" aria-label="Featured Indian travel destinations">
+        <div
+          id="destination-carousel"
+          class="carousel-card"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Destination inspiration"
+        >
+          <div id="carousel-slides" class="carousel-slides"></div>
+
+          <button
+            id="carousel-prev"
+            type="button"
+            class="carousel-arrow carousel-arrow--prev"
+            aria-label="Previous destination"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <button
+            id="carousel-next"
+            type="button"
+            class="carousel-arrow carousel-arrow--next"
+            aria-label="Next destination"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="carousel-dots"
+          class="carousel-dots"
+          role="tablist"
+          aria-label="Select destination"
+        ></div>
+      </section>
+
+      <section class="options-section" aria-label="TripSplit main options">
+        <div class="options-grid">
+          <button
+            type="button"
+            class="option-card option-card--create"
+            data-option="create-trip"
+          >
+            <span class="option-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="7" width="16" height="13" rx="3" />
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+                <line x1="12" y1="11" x2="12" y2="16" />
+                <line x1="9.5" y1="13.5" x2="14.5" y2="13.5" />
+              </svg>
+            </span>
+            <span class="option-copy">
+              <span class="option-title">Create a Trip</span>
+              <span class="option-desc">Start planning a new adventure.</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="option-card option-card--join"
+            data-option="join-trip"
+          >
+            <span class="option-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span class="option-copy">
+              <span class="option-title">Join a Trip</span>
+              <span class="option-desc">Join your friends' trip.</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="option-card option-card--trips"
+            data-option="my-trips"
+          >
+            <span class="option-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span class="option-copy">
+              <span class="option-title">My Trips</span>
+              <span class="option-desc">View your upcoming and past trips.</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="option-card option-card--explore"
+            data-option="explore"
+          >
+            <span class="option-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </span>
+            <span class="option-copy">
+              <span class="option-title">Explore</span>
+              <span class="option-desc">Discover destinations and travel ideas.</span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made for journeys together.</p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================
+       STAGE 2 — SCREEN 3: CREATE A TRIP & SMART BUDGET PLANNER
+       =================================================================== -->
+  <div id="create-trip-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="create-back-home-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Home
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <div class="page-intro">
+        <h1 class="page-title">Let's plan your next trip!</h1>
+        <p class="page-subtitle">Every great journey starts with a plan.</p>
+      </div>
+
+      <!-- Progress Indicator -->
+      <nav class="step-progress" aria-label="Trip planning steps">
+        <button id="step-pill-1" type="button" class="step-pill is-active">
+          <span class="step-num">1</span>
+          <span>Budget</span>
+        </button>
+        <button id="step-pill-2" type="button" class="step-pill" disabled>
+          <span class="step-num">2</span>
+          <span>Details</span>
+        </button>
+        <button id="step-pill-3" type="button" class="step-pill" disabled>
+          <span class="step-num">3</span>
+          <span>Review</span>
+        </button>
+      </nav>
+
+      <!-- STEP 1: BUDGET PLANNING OPTIONS -->
+      <section id="create-step-1" aria-label="Choose your budget method">
+        <div class="budget-choice-grid">
+          <button
+            id="choice-manual-btn"
+            type="button"
+            class="choice-card choice-card--manual"
+            aria-pressed="false"
+          >
+            <span class="choice-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2" />
+                <path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2Z" />
+              </svg>
+            </span>
+            <span>
+              <span class="choice-title">I know my budget</span>
+              <span class="choice-desc">I already have a budget in mind. Let me enter it.</span>
+            </span>
+          </button>
+
+          <button
+            id="choice-smart-btn"
+            type="button"
+            class="choice-card choice-card--smart"
+            aria-pressed="false"
+          >
+            <span class="choice-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+              </svg>
+            </span>
+            <span>
+              <span class="choice-title">Help me decide</span>
+              <span class="choice-desc">Answer a few questions and we'll suggest a suitable budget.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- OPTION A: MANUAL BUDGET INPUT -->
+        <div id="manual-budget-section" class="s2-card" hidden>
+          <h2 class="s2-card-title">Enter your trip budget</h2>
+          <p class="s2-card-desc">You can edit this amount anytime before confirming.</p>
+
+          <div class="form-grid form-grid--two">
+            <div class="field-group">
+              <label for="manual-currency-select" class="field-label">Base currency</label>
+              <select id="manual-currency-select" class="field-select">
+                <option value="INR">INR – Indian Rupee (₹)</option>
+                <option value="USD">USD – US Dollar ($)</option>
+                <option value="EUR">EUR – Euro (€)</option>
+                <option value="GBP">GBP – British Pound (£)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="manual-budget-input" class="field-label">Total planned trip budget</label>
+              <input
+                id="manual-budget-input"
+                type="number"
+                min="1"
+                step="any"
+                inputmode="decimal"
+                placeholder="e.g., 25000"
+                class="field-input"
+              />
+              <span id="manual-budget-error" class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="manual-continue-btn" type="button" class="btn-primary">
+              Continue to Trip Details
+            </button>
+          </div>
+        </div>
+
+        <!-- OPTION B: SMART BUDGET PLANNER -->
+        <div id="smart-planner-section" hidden>
+          <div class="s2-card">
+            <h2 class="s2-card-title">Smart Budget Planner</h2>
+            <p class="s2-card-desc">
+              Share what you know so far. Optional fields can be skipped anytime.
+            </p>
+
+            <!-- A. Where do you want to go? -->
+            <div class="planner-question">
+              <h3 class="question-title">A. Where do you want to go?</h3>
+              <div class="form-grid form-grid--two">
+                <div class="field-group">
+                  <label for="planner-origin" class="field-label">
+                    Starting location <span class="field-optional">(optional)</span>
+                  </label>
+                  <input
+                    id="planner-origin"
+                    type="text"
+                    placeholder="e.g., Delhi, Mumbai, Bengaluru"
+                    class="field-input"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="planner-destination" class="field-label">
+                    Destination <span class="field-optional">(optional)</span>
+                  </label>
+                  <input
+                    id="planner-destination"
+                    type="text"
+                    placeholder="e.g., Manali, Goa, Jaipur"
+                    class="field-input"
+                  />
+                </div>
+              </div>
+
+              <label class="toggle-row">
+                <input id="planner-undecided-toggle" type="checkbox" />
+                <span>Destination undecided? Enter a preferred travel distance instead</span>
+              </label>
+
+              <div id="planner-custom-distance-box" class="field-group" style="margin-top: 10px;" hidden>
+                <label for="planner-distance-km" class="field-label">
+                  Preferred one-way distance (km)
+                </label>
+                <input
+                  id="planner-distance-km"
+                  type="number"
+                  min="20"
+                  inputmode="numeric"
+                  placeholder="e.g., 350"
+                  class="field-input"
+                />
+              </div>
+            </div>
+
+            <!-- B. How far do you want to travel? -->
+            <div class="planner-question">
+              <h3 class="question-title">B. How far do you want to travel?</h3>
+              <div class="segment-grid">
+                <button type="button" class="segment-btn" data-distance="nearby">Nearby getaway</button>
+                <button type="button" class="segment-btn is-active" data-distance="short">Short-distance trip</button>
+                <button type="button" class="segment-btn" data-distance="long">Long-distance trip</button>
+                <button type="button" class="segment-btn" data-distance="international">International trip</button>
+              </div>
+            </div>
+
+            <!-- C. What type of vacation do you want? -->
+            <div class="planner-question">
+              <h3 class="question-title">
+                C. What type of vacation do you want?
+                <span class="field-optional">(select one or more)</span>
+              </h3>
+              <div class="chip-group">
+                <button type="button" class="chip-btn" data-vtype="adventure">Adventure</button>
+                <button type="button" class="chip-btn" data-vtype="relaxation">Relaxation</button>
+                <button type="button" class="chip-btn" data-vtype="beach">Beach vacation</button>
+                <button type="button" class="chip-btn" data-vtype="mountains">Mountains and nature</button>
+                <button type="button" class="chip-btn" data-vtype="culture">Sightseeing and culture</button>
+                <button type="button" class="chip-btn" data-vtype="food-shopping">Food and shopping</button>
+                <button type="button" class="chip-btn" data-vtype="luxury">Luxury vacation</button>
+                <button type="button" class="chip-btn" data-vtype="backpacking">Budget-friendly backpacking</button>
+              </div>
+            </div>
+
+            <!-- D. How long will the trip be? -->
+            <div class="planner-question">
+              <h3 class="question-title">D. How long will the trip be?</h3>
+              <div class="form-grid form-grid--two">
+                <div class="field-group">
+                  <label for="planner-days" class="field-label">Number of days</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" data-stepper-target="planner-days" data-delta="-1" aria-label="Decrease days">−</button>
+                    <input id="planner-days" type="number" min="1" max="90" value="3" class="stepper-input" />
+                    <button type="button" class="stepper-btn" data-stepper-target="planner-days" data-delta="1" aria-label="Increase days">+</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="planner-currency" class="field-label">Currency for estimates</label>
+                  <select id="planner-currency" class="field-select">
+                    <option value="INR">INR – Indian Rupee (₹)</option>
+                    <option value="USD">USD – US Dollar ($)</option>
+                    <option value="EUR">EUR – Euro (€)</option>
+                    <option value="GBP">GBP – British Pound (£)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="planner-start-date" class="field-label">
+                    Start date <span class="field-optional">(if known)</span>
+                  </label>
+                  <input id="planner-start-date" type="date" class="field-input" />
+                </div>
+
+                <div class="field-group">
+                  <label for="planner-end-date" class="field-label">
+                    End date <span class="field-optional">(if known)</span>
+                  </label>
+                  <input id="planner-end-date" type="date" class="field-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- E. How many people are going? -->
+            <div class="planner-question">
+              <h3 class="question-title">E. How many people are going?</h3>
+              <div class="field-group" style="max-width: 260px;">
+                <label for="planner-travellers" class="field-label">Number of travellers</label>
+                <div class="stepper-box">
+                  <button type="button" class="stepper-btn" data-stepper-target="planner-travellers" data-delta="-1" aria-label="Decrease travellers">−</button>
+                  <input id="planner-travellers" type="number" min="1" max="50" value="2" class="stepper-input" />
+                  <button type="button" class="stepper-btn" data-stepper-target="planner-travellers" data-delta="1" aria-label="Increase travellers">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- F. What kind of experience do you prefer? -->
+            <div class="planner-question">
+              <h3 class="question-title">F. What kind of experience do you prefer?</h3>
+              <div class="segment-grid segment-grid--three">
+                <button type="button" class="segment-btn" data-experience="budget">Budget-friendly</button>
+                <button type="button" class="segment-btn is-active" data-experience="comfortable">Comfortable</button>
+                <button type="button" class="segment-btn" data-experience="premium">Premium</button>
+              </div>
+            </div>
+
+            <button id="suggest-budget-btn" type="button" class="btn-primary btn-primary--accent">
+              Suggest My Budget
+            </button>
+          </div>
+
+          <!-- BUDGET SUGGESTION RESULT -->
+          <div id="budget-suggestion-result" class="s2-card" hidden>
+            <h2 class="s2-card-title">Suggested Budget Estimate</h2>
+            <div class="estimate-banner">
+              <span>
+                Rough planning estimates only — not live hotel, flight, or transport prices. Select a tier and adjust any allowance below.
+              </span>
+            </div>
+
+            <div class="tier-grid">
+              <button type="button" class="tier-card" data-tier="lower">
+                <span class="tier-top">
+                  <span class="tier-name">Lower budget</span>
+                </span>
+                <span class="tier-amount"></span>
+                <span class="tier-sub"></span>
+              </button>
+
+              <button type="button" class="tier-card is-selected" data-tier="recommended">
+                <span class="tier-top">
+                  <span class="tier-name">Recommended</span>
+                  <span class="tier-badge">Balanced</span>
+                </span>
+                <span class="tier-amount"></span>
+                <span class="tier-sub"></span>
+              </button>
+
+              <button type="button" class="tier-card" data-tier="higher">
+                <span class="tier-top">
+                  <span class="tier-name">Higher comfort</span>
+                </span>
+                <span class="tier-amount"></span>
+                <span class="tier-sub"></span>
+              </button>
+            </div>
+
+            <div class="range-highlight">
+              <div class="range-label">Suggested total budget range</div>
+              <div id="suggestion-range-text" class="range-value"></div>
+              <div id="suggestion-per-person-text" class="range-per-person"></div>
+            </div>
+
+            <p class="s2-card-desc" style="margin-bottom: 10px;">
+              <strong>Edit estimated allowances:</strong>
+            </p>
+            <div class="allowance-grid">
+              <div class="allowance-item">
+                <label for="allow-transport">Estimated transport allowance</label>
+                <input id="allow-transport" type="number" min="0" inputmode="numeric" class="field-input" />
+              </div>
+              <div class="allowance-item">
+                <label for="allow-stay">Estimated accommodation allowance</label>
+                <input id="allow-stay" type="number" min="0" inputmode="numeric" class="field-input" />
+              </div>
+              <div class="allowance-item">
+                <label for="allow-food">Estimated food allowance</label>
+                <input id="allow-food" type="number" min="0" inputmode="numeric" class="field-input" />
+              </div>
+              <div class="allowance-item">
+                <label for="allow-activities">Estimated activities &amp; misc allowance</label>
+                <input id="allow-activities" type="number" min="0" inputmode="numeric" class="field-input" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="smart-continue-btn" type="button" class="btn-primary">
+                Use This Budget &amp; Continue
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: TRIP DETAILS FORM -->
+      <section id="create-step-2" class="s2-card" hidden aria-label="Trip details">
+        <h2 class="s2-card-title">Trip Details</h2>
+        <p class="s2-card-desc">Confirm the essentials for your trip draft.</p>
+
+        <div id="details-error-alert" class="error-alert" role="alert" hidden></div>
+
+        <div class="form-grid form-grid--two">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="trip-name-input" class="field-label">Trip name *</label>
+            <input
+              id="trip-name-input"
+              type="text"
+              placeholder="e.g., Manali Winter Escape"
+              class="field-input"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-origin-input" class="field-label">Starting location / origin *</label>
+            <input
+              id="trip-origin-input"
+              type="text"
+              placeholder="e.g., Delhi"
+              class="field-input"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-dest-input" class="field-label">Final destination *</label>
+            <input
+              id="trip-dest-input"
+              type="text"
+              placeholder="e.g., Manali"
+              class="field-input"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-start-input" class="field-label">Trip start date *</label>
+            <input id="trip-start-input" type="date" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-end-input" class="field-label">Trip end date *</label>
+            <input id="trip-end-input" type="date" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-currency-select" class="field-label">Base currency *</label>
+            <select id="trip-currency-select" class="field-select">
+              <option value="INR">INR – Indian Rupee</option>
+              <option value="USD">USD – US Dollar</option>
+              <option value="EUR">EUR – Euro</option>
+              <option value="GBP">GBP – British Pound</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="trip-budget-input" class="field-label">Total planned budget *</label>
+            <input
+              id="trip-budget-input"
+              type="number"
+              min="1"
+              step="any"
+              inputmode="decimal"
+              class="field-input"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="trip-travellers-input" class="field-label">Number of travellers *</label>
+            <input
+              id="trip-travellers-input"
+              type="number"
+              min="1"
+              max="50"
+              inputmode="numeric"
+              value="2"
+              class="field-input"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="back-to-budget-btn" type="button" class="btn-secondary">
+            Change Budget Option
+          </button>
+          <button id="to-review-btn" type="button" class="btn-primary">
+            Review Your Trip
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: REVIEW YOUR TRIP -->
+      <section id="create-step-3" class="s2-card" hidden aria-label="Review your trip">
+        <h2 class="s2-card-title">Review Your Trip</h2>
+        <p class="s2-card-desc">Double-check everything before saving your trip draft.</p>
+
+        <div id="review-summary-list" class="summary-list"></div>
+
+        <div class="btn-row">
+          <button id="edit-details-btn" type="button" class="btn-secondary">
+            Edit Details
+          </button>
+          <button id="continue-to-trip-btn" type="button" class="btn-primary btn-primary--accent">
+            Save Trip
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================
+       STAGE 2 — SCREEN 4: SIMPLE TRIP OVERVIEW PAGE
+       =================================================================== -->
+  <div id="trip-overview-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="overview-back-home-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span id="overview-back-label">Home</span>
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <section class="overview-hero">
+        <span id="overview-status-badge" class="overview-status">Saved Trip</span>
+        <h1 id="overview-trip-title" class="overview-title"></h1>
+        <p id="overview-trip-route" class="overview-route"></p>
+      </section>
+<!-- STAGE 5A: EXPENSES SECTION -->
+      <section class="s2-card" aria-label="Expenses">
+        <div class="expenses-header-row">
+          <div>
+            <h2 class="s2-card-title">Expenses</h2>
+            <p class="s2-card-desc" style="margin-bottom:0;">Track spending for this trip.</p>
+          </div>
+          <button id="overview-add-expense-btn" type="button" class="mytrips-new-btn">
+            + Add Expense
+          </button>
+        </div>
+
+        <!-- Expense Summary -->
+        <div class="expense-summary-grid">
+          <div class="expense-stat-box">
+            <span class="expense-stat-label">Total Expenses</span>
+            <span id="expense-summary-total" class="expense-stat-val">₹0</span>
+          </div>
+          <div class="expense-stat-box expense-stat-box--light">
+            <span class="expense-stat-label">Number of Expenses</span>
+            <span id="expense-summary-count" class="expense-stat-val">0</span>
+          </div>
+        </div>
+
+        <p class="expense-cat-summary-label">Spending by Category</p>
+        <div id="expense-category-breakdown" class="expense-cat-grid"></div>
+
+        <!-- Add / Edit Expense Form -->
+        <div id="expense-form-card" class="expense-form-card" hidden>
+          <h3 id="expense-form-title" class="expense-form-title">Add New Expense</h3>
+          <div class="form-grid form-grid--two">
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <label for="expense-title-input" class="field-label">Expense title *</label>
+              <input id="expense-title-input" type="text" placeholder="e.g., Dinner at Mall Road" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="expense-amount-input" class="field-label">Amount *</label>
+              <input id="expense-amount-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g., 1250" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="expense-currency-display" class="field-label">Currency</label>
+              <input id="expense-currency-display" type="text" class="field-input field-readonly" readonly />
+            </div>
+            <div class="field-group">
+              <label for="expense-category-select" class="field-label">Category</label>
+              <select id="expense-category-select" class="field-select">
+                <option value="Stay">Stay</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Activities">Activities</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="expense-date-input" class="field-label">Date of expense</label>
+              <input id="expense-date-input" type="date" class="field-input" />
+            </div>
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <label for="expense-payer-input" class="field-label">Paid by</label>
+              <input id="expense-payer-input" type="text" value="Trip Creator" class="field-input" />
+            </div>
+          </div>
+          <span id="expense-form-error" class="field-error" style="display:block; margin-top:8px;"></span>
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="expense-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+            <button id="expense-submit-btn" type="button" class="btn-primary btn-primary--accent">Save Expense</button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="expenses-empty-state" class="expenses-empty-box">
+          <p class="expenses-empty-text">No expenses yet. Start adding your trip expenses here!</p>
+          <button id="overview-empty-add-expense-btn" type="button" class="btn-primary">
+            Add Expense
+          </button>
+        </div>
+
+        <!-- Expense Cards List -->
+        <div id="expenses-list" class="expenses-list" hidden></div>
+      </section>
+      <div class="local-note">
+        Saved locally on this device. Multi-user sync, group invites, route stops, and expense splitting will be added in upcoming stages.
+      </div>
+
+      <div id="overview-saved-banner" class="saved-success-banner" hidden></div>
+
+      <div class="overview-manage-row">
+        <button id="overview-edit-btn" type="button" class="btn-secondary">Edit Trip</button>
+        <button id="overview-delete-btn" type="button" class="btn-danger-soft">Delete Trip</button>
+      </div>
+
+      <!-- STAGE 3: EXPLORE & COMPARE BUTTON -->
+      <button id="overview-explore-btn" type="button" class="overview-explore-card">
+        <span class="overview-explore-left">
+          <span class="overview-explore-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </span>
+          <span>
+            <span class="overview-explore-title">Explore &amp; Compare</span>
+            <span class="overview-explore-desc">Discover hotels, transport, food and activities for your trip.</span>
+          </span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+      <!-- STAGE 4A: ROUTE PLANNER SECTION -->
+      <section class="s2-card" aria-label="Route Planner">
+        <h2 class="s2-card-title">Route Planner</h2>
+        <p class="s2-card-desc">Add intermediate stops between your starting point and destination.</p>
+        <p id="overview-route-summary" class="route-summary-preview"></p>
+        <button id="overview-plan-route-btn" type="button" class="btn-primary">
+          Plan Your Route
+        </button>
+      </section>
+
+      <section class="s2-card">
+        <h2 class="s2-card-title">Trip Summary &amp; Budget</h2>
+        <p class="s2-card-desc">Your planned details for this journey.</p>
+        <div id="overview-details-list" class="summary-list summary-list--two"></div>
+      </section>
+
+      <section id="overview-breakdown-card" class="s2-card" hidden>
+        <h2 class="s2-card-title">Estimated Budget Allowances</h2>
+        <p class="s2-card-desc">Rough planning estimates from your Smart Budget Planner.</p>
+        <div id="overview-breakdown-list" class="summary-list summary-list--two"></div>
+      </section>
+
+      <div class="btn-row">
+        <button id="overview-create-another-btn" type="button" class="btn-secondary">
+          Plan Another Trip
+        </button>
+        <button id="overview-my-trips-btn" type="button" class="btn-secondary">
+          My Trips
+        </button>
+        <button id="overview-return-home-btn" type="button" class="btn-primary">
+          Back to Homepage
+        </button>
+      </div>
+    </main>
+  </div>
+  <!-- ===================================================================
+       STAGE 3 (PART 1) — SCREEN 5: EXPLORE & COMPARE PAGE
+       =================================================================== -->
+  <div id="explore-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="explore-back-overview-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Trip Overview
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <div class="page-intro">
+        <h1 class="page-title">Explore &amp; Compare</h1>
+        <p class="page-subtitle">Find stays, transport, food and experiences for your trip.</p>
+      </div>
+
+      <!-- Auto-populated trip summary -->
+      <section class="explore-trip-strip" aria-label="Current trip summary">
+        <div class="explore-trip-pill">
+          <span class="explore-pill-label">Destination</span>
+          <span id="explore-trip-dest" class="explore-pill-value">—</span>
+        </div>
+        <div class="explore-trip-pill">
+          <span class="explore-pill-label">Travel Dates</span>
+          <span id="explore-trip-dates" class="explore-pill-value">—</span>
+        </div>
+        <div class="explore-trip-pill">
+          <span class="explore-pill-label">Travellers</span>
+          <span id="explore-trip-travellers" class="explore-pill-value">—</span>
+        </div>
+        <div class="explore-trip-pill">
+          <span class="explore-pill-label">Planned Budget</span>
+          <span id="explore-trip-budget" class="explore-pill-value">—</span>
+        </div>
+      </section>
+
+      <!-- Four Category Cards -->
+      <section id="explore-categories-view" aria-label="Explore categories">
+        <div class="explore-categories-grid">
+          <button type="button" class="category-card" data-cat="stays">
+            <div class="category-photo-wrap">
+              <img
+                class="category-photo"
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+                alt="Hotels and Stays"
+                loading="lazy"
+              />
+              <span class="category-icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 4v16" />
+                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
+                  <path d="M2 17h20" />
+                  <path d="M6 8v9" />
+                </svg>
+              </span>
+            </div>
+            <div class="category-card-body">
+              <div>
+                <h2 class="category-card-title">Hotels &amp; Stays</h2>
+                <p class="category-card-desc">Find a comfortable place to stay.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-cat="transport">
+            <div class="category-photo-wrap">
+              <img
+                class="category-photo"
+                src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80"
+                alt="Transport options"
+                loading="lazy"
+              />
+              <span class="category-icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="15" rx="3" />
+                  <path d="M4 11h16" />
+                  <path d="m8 18-2 3" />
+                  <path d="m16 18 2 3" />
+                </svg>
+              </span>
+            </div>
+            <div class="category-card-body">
+              <div>
+                <h2 class="category-card-title">Transport</h2>
+                <p class="category-card-desc">Compare ways to reach your destination.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-cat="food">
+            <div class="category-photo-wrap">
+              <img
+                class="category-photo"
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+                alt="Restaurants and Food"
+                loading="lazy"
+              />
+              <span class="category-icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                  <path d="M7 2v20" />
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                </svg>
+              </span>
+            </div>
+            <div class="category-card-body">
+              <div>
+                <h2 class="category-card-title">Restaurants &amp; Food</h2>
+                <p class="category-card-desc">Discover great places to eat.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-cat="activities">
+            <div class="category-photo-wrap">
+              <img
+                class="category-photo"
+                src="https://images.unsplash.com/photo-1533692328991-08159ff19fca?auto=format&fit=crop&w=900&q=80"
+                alt="Activities and Experiences"
+                loading="lazy"
+              />
+              <span class="category-icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </span>
+            </div>
+            <div class="category-card-body">
+              <div>
+                <h2 class="category-card-title">Activities &amp; Experiences</h2>
+                <p class="category-card-desc">Discover interesting things to do.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Individual Category Detail Section -->
+      <section id="explore-category-view" hidden aria-label="Category details">
+        <div class="cat-section-bar">
+          <button id="explore-back-categories-btn" type="button" class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            All Categories
+          </button>
+        </div>
+
+        <div class="cat-section-header">
+          <h2 id="explore-cat-title" class="cat-section-title"></h2>
+          <p id="explore-cat-desc" class="cat-section-desc"></p>
+        </div>
+
+        <div id="explore-items-grid" class="explore-items-grid"></div>
+      </section>
+    </main>
+  </div>
+  <!-- ===================================================================
+       STAGE 3: MY TRIPS PAGE, EDIT TRIP PAGE & DELETE CONFIRMATION
+       =================================================================== -->
+  <div id="my-trips-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="my-trips-back-home-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Home
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <div class="page-intro">
+        <h1 class="page-title">My Trips</h1>
+        <p class="page-subtitle">All your saved journeys in one place.</p>
+      </div>
+
+      <div class="mytrips-top-row">
+        <p id="my-trips-count-text" class="mytrips-count">0 saved trips</p>
+        <button id="my-trips-new-btn" type="button" class="mytrips-new-btn" hidden>
+          + New Trip
+        </button>
+      </div>
+
+      <div id="my-trips-list" class="mytrips-grid"></div>
+
+      <div id="my-trips-empty" class="mytrips-empty-card" hidden>
+        <div class="mytrips-empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <p class="mytrips-empty-title">No trips yet! Your next adventure starts here.</p>
+        <button id="my-trips-create-first-btn" type="button" class="btn-primary btn-primary--accent">
+          Create Your First Trip
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="edit-trip-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="edit-back-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Cancel
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <div class="page-intro">
+        <h1 class="page-title">Edit Trip</h1>
+        <p class="page-subtitle">Update your trip details and planned budget.</p>
+      </div>
+
+      <section class="s2-card">
+        <div id="edit-error-alert" class="error-alert" role="alert" hidden></div>
+
+        <div class="form-grid form-grid--two">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="edit-name-input" class="field-label">Trip name *</label>
+            <input id="edit-name-input" type="text" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-origin-input" class="field-label">Starting location *</label>
+            <input id="edit-origin-input" type="text" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-dest-input" class="field-label">Destination *</label>
+            <input id="edit-dest-input" type="text" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-start-input" class="field-label">Start date *</label>
+            <input id="edit-start-input" type="date" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-end-input" class="field-label">End date *</label>
+            <input id="edit-end-input" type="date" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-currency-select" class="field-label">Base currency *</label>
+            <select id="edit-currency-select" class="field-select">
+              <option value="INR">INR – Indian Rupee</option>
+              <option value="USD">USD – US Dollar</option>
+              <option value="EUR">EUR – Euro</option>
+              <option value="GBP">GBP – British Pound</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-budget-input" class="field-label">Total planned budget *</label>
+            <input id="edit-budget-input" type="number" min="1" step="any" inputmode="decimal" class="field-input" required />
+          </div>
+
+          <div class="field-group">
+            <label for="edit-travellers-input" class="field-label">Number of travellers *</label>
+            <input id="edit-travellers-input" type="number" min="1" max="50" inputmode="numeric" class="field-input" required />
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <label class="field-label" style="display:block; margin-bottom:8px;">Vacation type <span class="field-optional">(optional)</span></label>
+          <div class="chip-group">
+            <button type="button" class="chip-btn" data-edit-vtype="adventure">Adventure</button>
+            <button type="button" class="chip-btn" data-edit-vtype="relaxation">Relaxation</button>
+            <button type="button" class="chip-btn" data-edit-vtype="beach">Beach vacation</button>
+            <button type="button" class="chip-btn" data-edit-vtype="mountains">Mountains and nature</button>
+            <button type="button" class="chip-btn" data-edit-vtype="culture">Sightseeing and culture</button>
+            <button type="button" class="chip-btn" data-edit-vtype="food-shopping">Food and shopping</button>
+            <button type="button" class="chip-btn" data-edit-vtype="luxury">Luxury vacation</button>
+            <button type="button" class="chip-btn" data-edit-vtype="backpacking">Budget-friendly backpacking</button>
+          </div>
+        </div>
+
+        <div id="edit-breakdown-section" style="margin-top: 16px;" hidden>
+          <label class="field-label" style="display:block; margin-bottom:8px;">Budget breakdown allowances</label>
+          <div class="allowance-grid">
+            <div class="allowance-item">
+              <label for="edit-allow-transport">Transport</label>
+              <input id="edit-allow-transport" type="number" min="0" inputmode="numeric" class="field-input" />
+            </div>
+            <div class="allowance-item">
+              <label for="edit-allow-stay">Accommodation</label>
+              <input id="edit-allow-stay" type="number" min="0" inputmode="numeric" class="field-input" />
+            </div>
+            <div class="allowance-item">
+              <label for="edit-allow-food">Food</label>
+              <input id="edit-allow-food" type="number" min="0" inputmode="numeric" class="field-input" />
+            </div>
+            <div class="allowance-item">
+              <label for="edit-allow-activities">Activities &amp; misc</label>
+              <input id="edit-allow-activities" type="number" min="0" inputmode="numeric" class="field-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="edit-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+          <button id="edit-save-btn" type="button" class="btn-primary btn-primary--accent">Save Changes</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="delete-confirm-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+    <div class="modal-card">
+      <span class="modal-badge" style="background:#fff0f0;color:#b42d2d;">Delete Trip</span>
+      <h2 id="delete-confirm-title" class="modal-title">Delete this trip?</h2>
+      <p id="delete-confirm-body" class="modal-body"></p>
+      <div class="modal-btn-row">
+        <button id="delete-cancel-btn" type="button" class="modal-btn-cancel">Keep Trip</button>
+        <button id="delete-confirm-btn" type="button" class="modal-btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================================================================
+       STAGE 4A: BASIC ROUTE PLANNER SCREEN & STOP DELETE CONFIRMATION
+       =================================================================== -->
+  <div id="route-planner-screen" class="stage-screen" hidden>
+    <header class="subpage-header">
+      <div class="subpage-header-inner">
+        <button id="route-back-overview-btn" type="button" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Trip Details
+        </button>
+        <span class="subpage-brand">
+          <span class="brand-trip">Trip</span><span class="brand-split">Split</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage2-main">
+      <div class="page-intro">
+        <h1 class="page-title">Route Planner</h1>
+        <p id="route-trip-subtitle" class="page-subtitle">Organise your journey stops in order.</p>
+      </div>
+
+      <div id="route-error-alert" class="error-alert" role="alert" hidden></div>
+
+      <!-- Starting Point & Final Destination -->
+      <section class="s2-card">
+        <h2 class="s2-card-title">Starting Point &amp; Destination</h2>
+        <p class="s2-card-desc">Pre-filled from your trip. Edit either location anytime.</p>
+        <div class="form-grid form-grid--two">
+          <div class="field-group">
+            <label for="route-origin-input" class="field-label">Starting point *</label>
+            <input id="route-origin-input" type="text" class="field-input" required />
+          </div>
+          <div class="field-group">
+            <label for="route-destination-input" class="field-label">Final destination *</label>
+            <input id="route-destination-input" type="text" class="field-input" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- Intermediate Stops Manager -->
+      <section class="s2-card">
+        <div class="stops-header-row">
+          <div>
+            <h2 class="s2-card-title">Intermediate Stops</h2>
+            <p class="s2-card-desc" style="margin-bottom:0;">Add as many stops as you need.</p>
+          </div>
+          <button id="route-open-add-stop-btn" type="button" class="mytrips-new-btn">
+            + Add Stop
+          </button>
+        </div>
+
+        <div id="route-stops-empty" class="stops-empty-box">
+          No intermediate stops yet. Tap "+ Add Stop" to add stops between your starting point and destination.
+        </div>
+
+        <div id="route-stops-list" class="stops-list" hidden></div>
+
+        <!-- Add / Edit Stop Form -->
+        <div id="route-stop-form-card" class="stop-form-card" hidden>
+          <h3 id="route-stop-form-title" class="stop-form-title">Add Intermediate Stop</h3>
+          <div class="form-grid form-grid--two">
+            <div class="field-group">
+              <label for="route-stop-name-input" class="field-label">Stop name *</label>
+              <input id="route-stop-name-input" type="text" placeholder="e.g., Chandigarh Pitstop" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="route-stop-location-input" class="field-label">Location *</label>
+              <input id="route-stop-location-input" type="text" placeholder="e.g., Chandigarh, India" class="field-input" />
+            </div>
+          </div>
+          <div class="stop-schedule-grid">
+            <div class="field-group">
+              <label for="route-stop-arr-date" class="field-label">Arrival date <span class="field-optional">(optional)</span></label>
+              <input id="route-stop-arr-date" type="date" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="route-stop-arr-time" class="field-label">Arrival time <span class="field-optional">(optional)</span></label>
+              <input id="route-stop-arr-time" type="time" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="route-stop-dep-date" class="field-label">Departure date <span class="field-optional">(optional)</span></label>
+              <input id="route-stop-dep-date" type="date" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="route-stop-dep-time" class="field-label">Departure time <span class="field-optional">(optional)</span></label>
+              <input id="route-stop-dep-time" type="time" class="field-input" />
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:10px;">
+            <div class="field-group">
+              <label for="route-stop-duration" class="field-label">Duration of stay <span class="field-optional">(optional)</span></label>
+              <input id="route-stop-duration" type="text" placeholder="e.g., 2 nights, 4 hours" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="route-stop-notes" class="field-label">Notes <span class="field-optional">(places to visit, hotel, reminders)</span></label>
+              <textarea id="route-stop-notes" rows="2" placeholder="e.g., Visit Rock Garden, check-in at Hotel Lakeview" class="field-input field-textarea"></textarea>
+            </div>
+          </div>
+          <span id="route-stop-error" class="field-error" style="display:block; margin-top:8px;"></span>
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="route-stop-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+            <button id="route-stop-submit-btn" type="button" class="btn-primary">Add Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ordered Route Preview -->
+      <section class="s2-card">
+        <h2 class="s2-card-title">Your Route Order</h2>
+        <p class="s2-card-desc">Updates live as you add, edit, or remove stops.</p>
+        <div id="route-flow-list" class="route-flow-list"></div>
+      </section>
+
+      <div class="btn-row">
+        <button id="route-save-btn" type="button" class="btn-primary btn-primary--accent">
+          Save Route
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="stop-delete-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="stop-delete-title">
+    <div class="modal-card">
+      <span class="modal-badge" style="background:#fff0f0;color:#b42d2d;">Remove Stop</span>
+      <h2 id="stop-delete-title" class="modal-title">Delete this stop?</h2>
+      <p id="stop-delete-body" class="modal-body"></p>
+      <div class="modal-btn-row">
+        <button id="stop-delete-cancel-btn" type="button" class="modal-btn-cancel">Keep Stop</button>
+        <button id="stop-delete-confirm-btn" type="button" class="modal-btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+<!-- ===================================================================
+       STAGE 5A: EXPENSE DELETE CONFIRMATION DIALOG
+       =================================================================== -->
+  <div id="expense-delete-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="expense-delete-title">
+    <div class="modal-card">
+      <span class="modal-badge" style="background:#fff0f0;color:#b42d2d;">Delete Expense</span>
+      <h2 id="expense-delete-title" class="modal-title">Delete this expense?</h2>
+      <p id="expense-delete-body" class="modal-body"></p>
+      <div class="modal-btn-row">
+        <button id="expense-delete-cancel-btn" type="button" class="modal-btn-cancel">Keep Expense</button>
+        <button id="expense-delete-confirm-btn" type="button" class="modal-btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================================================================
+       STAGE 1 FRIENDLY MESSAGE DIALOG (FOR REMAINING PLACEHOLDER BUTTONS)
+       =================================================================== -->
+  <div
+    id="stage-modal-backdrop"
+    class="modal-backdrop"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="stage-modal-title"
+  >
+    <div class="modal-card">
+      <button
+        id="stage-modal-close"
+        type="button"
+        class="modal-close"
+        aria-label="Close message"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <span id="stage-modal-badge" class="modal-badge"></span>
+      <h2 id="stage-modal-title" class="modal-title"></h2>
+      <p id="stage-modal-body" class="modal-body"></p>
+      <button id="stage-modal-ok" type="button" class="modal-ok-btn">Got it</button>
+    </div>
+  </div>
+</body>
+</html>
