@@ -1,0 +1,431 @@
+/* ==========================================================================
+   TripSplit — Stage 6A & 6B: Individual Expense Balances & Settlements Styles
+   ========================================================================== */
+
+.balances-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.balance-stat-box {
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #162a4c 0%, #234272 100%);
+  color: #ffffff;
+}
+
+.balance-stat-box--light {
+  background: #f5f8fd;
+  border: 1.5px solid rgba(22, 42, 76, 0.09);
+  color: var(--navy-900);
+}
+
+.balance-stat-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.82;
+}
+
+.balance-stat-val {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.balances-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f5f8fd;
+  border: 1px solid rgba(22, 42, 76, 0.09);
+  color: var(--navy-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.balances-note--warn {
+  background: #fff7ee;
+  border-color: #fbd9bb;
+  color: #7c4212;
+}
+
+.balances-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balance-card {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(22, 42, 76, 0.09);
+  background: #fcfbfa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.balance-card--receive {
+  border-color: rgba(46, 158, 107, 0.34);
+  background: #f7fcf9;
+}
+
+.balance-card--owes {
+  border-color: rgba(244, 122, 56, 0.36);
+  background: #fffaf6;
+}
+
+.balance-card--settled {
+  border-color: rgba(22, 42, 76, 0.09);
+  background: #fafbfd;
+}
+
+.balance-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.balance-person-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.balance-person-name {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  word-break: break-word;
+}
+
+.balance-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.balance-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.balance-status-pill--receive {
+  background: #e6f7ee;
+  color: #166840;
+  border: 1px solid #b5e7cd;
+}
+
+.balance-status-pill--owes {
+  background: #fff0e5;
+  color: #b44714;
+  border: 1px solid #fbd2b6;
+}
+
+.balance-status-pill--settled {
+  background: #eef2f7;
+  color: #465770;
+  border: 1px solid #d5deea;
+}
+
+.balance-net-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.balance-net-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-muted);
+}
+
+.balance-net-amount {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.balance-net-amount--receive {
+  color: #167a4a;
+}
+
+.balance-net-amount--owes {
+  color: #c24414;
+}
+
+.balance-net-amount--settled {
+  color: var(--navy-800);
+}
+
+.balance-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(22, 42, 76, 0.07);
+}
+
+.balance-metric-cell {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 42, 76, 0.07);
+}
+
+.balance-metric-cell--full {
+  grid-column: 1 / -1;
+  background: #f5f9fe;
+  border-color: rgba(78, 168, 224, 0.28);
+}
+
+.balance-metric-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--navy-muted);
+}
+
+.balance-metric-val {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+/* ==========================================================================
+   Stage 6B: Who Owes Whom (Simplified Debt Settlements)
+   ========================================================================== */
+
+.settlements-subsection {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1.5px solid rgba(22, 42, 76, 0.08);
+}
+
+.settlements-header-row {
+  margin-bottom: 12px;
+}
+
+.settlements-title {
+  margin: 0 0 3px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.settlements-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--navy-muted);
+}
+
+.settlements-group {
+  margin-top: 12px;
+}
+
+.settlements-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.settlements-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-muted);
+}
+
+.settlements-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff0e5;
+  border: 1px solid #fbd2b6;
+  color: #b44714;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.settlements-count-pill--done {
+  background: #e6f7ee;
+  border-color: #b5e7cd;
+  color: #166840;
+}
+
+.settlements-empty-box {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(46, 158, 107, 0.35);
+  background: #f5fbf8;
+  color: #176d45;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.settlements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settlement-card {
+  padding: 13px 14px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(22, 42, 76, 0.1);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settlement-card--pending {
+  border-color: rgba(244, 122, 56, 0.38);
+  background: #fffaf6;
+}
+
+.settlement-card--completed {
+  border-color: rgba(46, 158, 107, 0.32);
+  background: #f6fcf9;
+}
+
+.settlement-card-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settlement-flow-text {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.4;
+}
+
+.settlement-parties-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.settlement-party-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #eef4fb;
+  color: var(--navy-800);
+}
+
+.settlement-currency-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #162a4c;
+  color: #ffffff;
+}
+
+.settlement-amount-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.settlement-amount-val {
+  display: block;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  white-space: nowrap;
+}
+
+.settlement-date-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--navy-muted);
+}
+
+.settlement-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(22, 42, 76, 0.07);
+}
+
+.settlement-mark-paid-btn {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent-green);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.settlement-mark-paid-btn:hover {
+  background: #25875a;
+}
+
+.settlement-mark-paid-btn:active {
+  transform: scale(0.97);
+}
+
+.modal-btn-confirm-paid {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent-green);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.modal-btn-confirm-paid:hover {
+  background: #25875a;
+}
+
+@media (min-width: 640px) {
+  .balances-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

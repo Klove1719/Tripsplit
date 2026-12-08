@@ -1,0 +1,761 @@
+/* ==========================================================================
+   TripSplit — Stage 2 Styles (Create a Trip, Smart Budget Planner & Overview)
+   Matches Stage 1 palette: Warm cream, Navy, Orange, Light Blue & Green
+   ========================================================================== */
+
+.stage-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-cream);
+}
+
+/* Top sub-page navigation bar */
+.subpage-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(22, 42, 76, 0.08);
+}
+
+.subpage-header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(22, 42, 76, 0.12);
+  background: var(--bg-card);
+  color: var(--navy-800);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.back-btn:hover {
+  background: #f2f6fb;
+}
+
+.back-btn:active {
+  transform: scale(0.96);
+}
+
+.subpage-brand {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Main container */
+.stage2-main {
+  flex: 1;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+}
+
+.page-intro {
+  margin-bottom: 18px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--navy-900);
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--navy-muted);
+}
+
+/* Progress Steps */
+.step-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 42, 76, 0.08);
+  color: var(--navy-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.step-pill:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eaf0f8;
+  color: var(--navy-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.step-pill.is-active {
+  border-color: var(--navy-800);
+  color: var(--navy-900);
+  background: #eef4fc;
+}
+
+.step-pill.is-active .step-num {
+  background: var(--navy-800);
+  color: #ffffff;
+}
+
+.step-pill.is-done {
+  border-color: rgba(46, 158, 107, 0.35);
+  background: #eefaf4;
+  color: #1d6b47;
+}
+
+.step-pill.is-done .step-num {
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+/* Section Card Shell */
+.s2-card {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(22, 42, 76, 0.08);
+  box-shadow: var(--shadow-card);
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.s2-card-title {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.s2-card-desc {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--navy-muted);
+}
+
+/* Budget Choice Cards (Side by side on desktop, stacked on mobile) */
+.budget-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.choice-card {
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(22, 42, 76, 0.1);
+  background: #ffffff;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.choice-card:hover {
+  transform: translateY(-2px);
+}
+
+.choice-card:active {
+  transform: scale(0.98);
+}
+
+.choice-card.is-selected {
+  border-color: var(--navy-800);
+  background: #f3f7fd;
+  box-shadow: 0 10px 24px rgba(22, 42, 76, 0.1);
+}
+
+.choice-card--manual.is-selected {
+  border-color: var(--accent-orange);
+  background: #fff6ef;
+}
+
+.choice-card--smart.is-selected {
+  border-color: var(--accent-blue);
+  background: #eff8fe;
+}
+
+.choice-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.choice-card--manual .choice-icon {
+  background: var(--accent-orange);
+}
+
+.choice-card--smart .choice-icon {
+  background: var(--accent-blue);
+}
+
+.choice-title {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 3px;
+}
+
+.choice-desc {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--navy-muted);
+  line-height: 1.4;
+}
+
+/* Form Elements */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.field-optional {
+  font-weight: 500;
+  color: var(--navy-muted);
+  font-size: 0.8rem;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(22, 42, 76, 0.16);
+  background: #fcfbfa;
+  color: var(--navy-900);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.field-input:focus,
+.field-select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(78, 168, 224, 0.2);
+}
+
+.field-input.is-invalid,
+.field-select.is-invalid {
+  border-color: #d64545;
+  background: #fff7f7;
+}
+
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c93434;
+  min-height: 1em;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--navy-muted);
+}
+
+/* Inline Checkbox Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  cursor: pointer;
+}
+
+.toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--navy-800);
+}
+
+/* Selectable Chips & Distance Cards */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(22, 42, 76, 0.14);
+  background: #fafbfc;
+  color: var(--navy-800);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--navy-800);
+}
+
+.chip-btn.is-active {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
+
+.segment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.segment-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.segment-btn {
+  padding: 11px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(22, 42, 76, 0.14);
+  background: #fafbfc;
+  color: var(--navy-800);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.segment-btn.is-active {
+  background: #edf5fd;
+  border-color: var(--accent-blue);
+  color: var(--navy-900);
+}
+
+/* Stepper (- 1 +) for Days & Travellers */
+.stepper-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(22, 42, 76, 0.16);
+  border-radius: 14px;
+  background: #fcfbfa;
+  overflow: hidden;
+  width: 100%;
+  min-height: 46px;
+}
+
+.stepper-btn {
+  width: 48px;
+  height: 46px;
+  border: none;
+  background: #f0f4f9;
+  color: var(--navy-900);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.stepper-btn:active {
+  background: #dfe8f3;
+}
+
+.stepper-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.stepper-input:focus {
+  outline: none;
+}
+
+/* Smart Budget Planner Questions */
+.planner-question {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(22, 42, 76, 0.08);
+}
+
+.planner-question:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+}
+
+.question-title {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+/* Suggestion Results Card */
+.estimate-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff7ee;
+  border: 1px solid #fbd9bb;
+  color: #7c4212;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tier-card {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(22, 42, 76, 0.12);
+  background: #fafbfc;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.tier-card.is-selected {
+  border-color: var(--navy-800);
+  background: #eef5fc;
+  box-shadow: 0 8px 18px rgba(22, 42, 76, 0.08);
+}
+
+.tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tier-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.tier-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+.tier-amount {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.tier-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-muted);
+}
+
+.range-highlight {
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #162a4c 0%, #244577 100%);
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.range-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.range-value {
+  font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.range-per-person {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.allowance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.allowance-item {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(22, 42, 76, 0.1);
+  background: #fcfbfa;
+}
+
+.allowance-item label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-muted);
+  margin-bottom: 6px;
+}
+
+/* Primary & Secondary Action Buttons */
+.btn-row {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 15px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-primary {
+  border: none;
+  background: var(--navy-800);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--navy-700);
+}
+
+.btn-primary--accent {
+  background: var(--accent-orange);
+}
+
+.btn-primary--accent:hover {
+  background: #e26a29;
+}
+
+.btn-secondary {
+  border: 1.5px solid rgba(22, 42, 76, 0.16);
+  background: #ffffff;
+  color: var(--navy-800);
+}
+
+.btn-secondary:hover {
+  background: #f3f6fb;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Summary / Review & Trip Overview Cards */
+.summary-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #f8f9fc;
+  border: 1px solid rgba(22, 42, 76, 0.06);
+}
+
+.summary-key {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-muted);
+}
+
+.summary-val {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-align: right;
+}
+
+.overview-hero {
+  padding: 20px 18px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #162a4c 0%, #244577 100%);
+  color: #ffffff;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.overview-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(46, 158, 107, 0.25);
+  border: 1px solid rgba(114, 233, 179, 0.45);
+  color: #d8ffec;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.overview-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 4.5vw, 2rem);
+  font-weight: 800;
+}
+
+.overview-route {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.local-note {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #edf6fd;
+  border: 1px solid #cae4fa;
+  color: #1c4c74;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.error-alert {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff2f2;
+  border: 1px solid #f5c2c2;
+  color: #a62828;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .subpage-header-inner,
+  .stage2-main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .budget-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .form-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .allowance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .btn-row {
+    flex-direction: row;
+  }
+
+  .summary-list--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

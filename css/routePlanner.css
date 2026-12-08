@@ -1,0 +1,432 @@
+/* ==========================================================================
+   TripSplit — Stage 4A, 4B & 4C: Route Planner, Transport, Timeline & Stop Schedule
+   ========================================================================== */
+
+.route-summary-preview {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f6f8fc;
+  border: 1px solid rgba(22, 42, 76, 0.07);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.stops-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stop-card {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(22, 42, 76, 0.1);
+  background: #fcfbfa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stop-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stop-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.stop-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef4fb;
+  color: var(--navy-800);
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.stop-card-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  word-break: break-word;
+}
+
+.stop-card-loc {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-muted);
+  word-break: break-word;
+}
+
+/* Stage 4C Stop Details & Schedule Summary inside Card & Timeline */
+.stop-details-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stop-detail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eef4fb;
+  color: var(--navy-800);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.stop-detail-chip--stay {
+  background: #eaf8f1;
+  color: #196b45;
+}
+
+.stop-note-preview {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 42, 76, 0.08);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy-800);
+  line-height: 1.45;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.stop-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(22, 42, 76, 0.07);
+}
+
+.stop-reorder-group,
+.stop-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stop-action-btn {
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(22, 42, 76, 0.14);
+  background: #ffffff;
+  color: var(--navy-800);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.stop-action-btn:hover:not(:disabled) {
+  background: #f2f6fb;
+}
+
+.stop-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.stop-action-btn--schedule {
+  border-color: rgba(78, 168, 224, 0.55);
+  background: #eef7fe;
+  color: #15568a;
+}
+
+.stop-action-btn--delete {
+  border-color: #efc2c2;
+  background: #fff5f5;
+  color: #b42d2d;
+}
+
+.stop-action-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Inline Schedule & Notes Form inside Stop Card */
+.stop-inline-form {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f4f9fe;
+  border: 1px solid rgba(78, 168, 224, 0.38);
+}
+
+.stop-inline-title {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.stop-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.field-textarea {
+  min-height: 68px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.stops-empty-box {
+  padding: 18px 14px;
+  border-radius: 15px;
+  border: 1.5px dashed rgba(22, 42, 76, 0.18);
+  background: #fafbfe;
+  text-align: center;
+  color: var(--navy-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.stop-form-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(78, 168, 224, 0.4);
+  background: #f5fafe;
+}
+
+.stop-form-title {
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+/* Vertical Journey Timeline & Transport Connectors */
+.timeline-empty-tip {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f5f9fe;
+  border: 1px solid #d5e8fa;
+  color: #24507a;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.route-flow-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.timeline-rail {
+  width: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.timeline-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+  z-index: 1;
+  box-shadow: 0 4px 10px rgba(22, 42, 76, 0.14);
+}
+
+.timeline-item--origin .timeline-marker { background: var(--accent-blue); }
+.timeline-item--stop .timeline-marker { background: var(--navy-800); }
+.timeline-item--dest .timeline-marker { background: var(--accent-orange); }
+
+.timeline-line {
+  width: 2.5px;
+  flex: 1;
+  min-height: 18px;
+  background: rgba(22, 42, 76, 0.16);
+  margin: 3px 0;
+  border-radius: 999px;
+}
+
+.timeline-card {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(22, 42, 76, 0.09);
+  background: #ffffff;
+}
+
+.timeline-item--origin .timeline-card {
+  background: #ebf6fe;
+  border-color: #c5e3fa;
+}
+
+.timeline-item--dest .timeline-card {
+  background: #fff2e8;
+  border-color: #fcdbc2;
+}
+
+.timeline-role {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-muted);
+  margin-bottom: 2px;
+}
+
+.timeline-loc-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  word-break: break-word;
+}
+
+.timeline-loc-sub {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-muted);
+  word-break: break-word;
+}
+
+.timeline-connector {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.timeline-connector-rail {
+  width: 32px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-connector-line {
+  width: 2.5px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(22, 42, 76, 0.25) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.timeline-transport-box {
+  flex: 1;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1.5px solid rgba(22, 42, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.transport-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.transport-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eaf3fd;
+  color: var(--navy-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.transport-icon-box--car { background: #fff1e6; color: #c7571a; }
+.transport-icon-box--bus { background: #eaf8f1; color: #1d7a4f; }
+.transport-icon-box--train { background: #ebf5fe; color: #16598f; }
+.transport-icon-box--flight { background: #eef1fa; color: #243b6b; }
+.transport-icon-box--bike { background: #fef5e7; color: #9c5b11; }
+.transport-icon-box--walking { background: #eef8f5; color: #1b6d5a; }
+
+.transport-meta-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-muted);
+}
+
+.transport-select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(22, 42, 76, 0.16);
+  background: #ffffff;
+  color: var(--navy-900);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  max-width: 175px;
+}
+
+.transport-select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(78, 168, 224, 0.2);
+}
+
+@media (min-width: 640px) {
+  .transport-select {
+    max-width: 220px;
+  }
+}
